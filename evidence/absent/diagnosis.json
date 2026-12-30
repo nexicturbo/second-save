@@ -1,0 +1,18 @@
+{
+  "sample": "closed",
+  "query": "unreachable checkpoint coverage",
+  "objectId": "sha256-f98fe40e42c2691726c34d6eaec0358b04dd00b6b02283d3903d543e09af28d9",
+  "report": {
+    "verdict": "UNKNOWN",
+    "code": "absent",
+    "mode": "repeated",
+    "budget": 50000,
+    "explored": 6,
+    "checkpoints": 0
+  },
+  "probe": {
+    "probe": "coverage",
+    "declared": 0,
+    "reached": 0
+  }
+}

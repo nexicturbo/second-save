@@ -1,0 +1,23 @@
+{
+  "sample": "fixed",
+  "query": "equivalent observable behavior",
+  "objectId": "sha256-d5a4186fcb1b8235f8e25514565f21ae0cb8265f83a40c76b5dde6798a6c45e1",
+  "report": {
+    "verdict": "PASS",
+    "code": "equivalent",
+    "mode": "repeated",
+    "budget": 50000,
+    "explored": 15,
+    "checkpoints": 2
+  },
+  "probe": {
+    "probe": "scope",
+    "checkpoints": 2,
+    "mode": "repeated",
+    "observed": [
+      "view",
+      "enabled inputs",
+      "save availability"
+    ]
+  }
+}

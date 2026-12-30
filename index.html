@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Second Save · Midnight Mail</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#142835;--muted:#526670;--line:#bdc3bd;--cream:#faf7ee;--accent:#c6381a;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;color:var(--ink);background:#f3f0e6;font:16px/1.52 system-ui,sans-serif}
+main{width:min(1060px,94%);margin:0 auto 30px}
+header,footer,.heading,.toolbar,.brand,.bars,.ride,.stamp,.stats{display:flex;align-items:center}
+footer,header,.heading{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--ink)}
+.brand{font-weight:820;gap:8px;letter-spacing:-.7px;font-size:22px}
+.small,label,#tag,#count{font:700 12px/1.4 var(--mono);letter-spacing:1px;text-transform:uppercase}
+.small span{color:var(--accent)}
+.heading{padding:24px 0;gap:16px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.048em;font-weight:500;line-height:1.04}
+h1{font-size:clamp(42px,5.3vw,70px)}
+h2{font-size:32px;margin:9px 0 16px}
+.heading p{color:var(--muted);font-size:18px;margin-top:6px}
+select,button{font:inherit;cursor:pointer;color:inherit;border-radius:6px;border:1px solid #a3ada9;background:var(--cream);min-height:40px}
+select{display:block;width:208px;padding:0 12px;text-transform:none;letter-spacing:0;font:650 16px system-ui;margin-top:5px}
+button{font-size:15px;padding:0 15px;font-weight:650}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #06817a;outline-offset:3px}
+button:hover:not(:disabled){border-color:var(--ink);background:#e6eddf}
+button:disabled{opacity:.38;cursor:default}
+.panel{background:var(--cream);border:1px solid var(--ink);border-radius:13px;overflow:hidden;box-shadow:0 3px 0 var(--ink)}
+.bars{gap:12px;padding:13px 20px}
+.bars p{font-size:16px;font-weight:630}
+#count{margin-left:auto;color:var(--muted);text-align:right}
+#verdict{color:white;background:var(--accent);font:700 13px var(--mono);padding:5px 9px;border-radius:4px}
+#verdict.PASS{background:#126452}
+#verdict.UNKNOWN{background:#765115}
+.journey{background:#142835;overflow:hidden}
+.ride{display:grid;grid-template-columns:152px 1fr 170px;gap:0;min-width:0;color:var(--cream)}
+.ride+.ride{border-top:1px solid #678288}
+.ride svg{width:100%;height:auto;display:block}
+.stats,.stamp{padding:8px 15px;align-items:start;flex-direction:column;gap:3px}
+.stamp{padding-left:20px}
+.stamp b,.stats b{font-size:20px;letter-spacing:-.6px;line-height:1.16}
+.stamp small,.stats small{color:#d4ded8;font:12px/1.25 var(--mono)}
+.stamp small{font-size:11px;letter-spacing:1px;color:#fcbd7b}
+.stats[data-status="delivered"] b{color:#7be1be}
+.stats[data-status="refused"] b{color:#ffa187}
+.timeline{padding:17px 20px}
+#tape{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+#tape button{flex:auto;font:600 14px var(--mono);padding:0 6px;min-height:38px}
+#tape button.pivot{border:1px dashed var(--accent);color:#af351a;background:#fce1cc}
+#tape button[aria-pressed="true"],#play{color:white;background:var(--ink);border:1px solid var(--ink)}
+#play{width:108px}
+#play:hover,#repair:hover{background:#375560}
+.toolbar{gap:7px}
+#repair{background:#176754;color:#fff;border-color:#176754;margin-left:auto}
+#step{font:13px var(--mono);color:var(--muted);margin-left:6px}
+#change{font-size:16px;font-weight:600;padding:14px 0 0}
+.lower{display:grid;grid-template-columns:1.6fr 1fr;gap:4%;border-top:1px solid var(--line);margin-top:23px;padding:24px 0}
+.lower p{margin-top:10px;color:#364f56}
+aside{padding:20px;border:1px solid var(--line);border-radius:9px;align-self:start;min-width:0}
+h3{font:600 17px/1.3 var(--mono);margin-top:10px}
+summary{cursor:pointer;font-weight:600;font-size:15px;color:#145b50;margin-top:12px}
+pre{font:12px/1.45 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+footer{padding-top:14px;border-top:1px solid var(--ink);font:12px var(--mono);gap:25px}
+@media(max-width:860px){
+.ride{grid-template-columns:122px 1fr 135px}
+.stats,.stamp{padding:6px 9px}.stamp b,.stats b{font-size:17px}
+#count{display:none}.lower{grid-template-columns:1fr;gap:20px}}
+@media(max-width:680px){
+main{width:94%}header{padding:10px 0}.brand{font-size:19px}.heading{align-items:start;flex-direction:column;padding:16px 0;gap:10px}
+.heading p{font-size:16px}label{display:flex;align-items:center;justify-content:space-between;width:100%}
+select{width:53%;margin:0}
+.ride{grid-template-columns:1fr 1fr}.ride svg{grid-column:1/-1;grid-row:2}
+.stamp,.stats{padding:9px 11px;gap:3px}.stats{text-align:right;align-items:end}
+.stamp b,.stats b{font-size:18px}.bars,.timeline{padding:10px}
+.bars p{font-size:14px;line-height:1.3}.bars{gap:8px}
+#tape{gap:4px}#tape button{padding:0 7px;font-size:12px;min-height:34px}
+#play{width:auto}.toolbar button{padding:0 10px;font-size:14px}.toolbar{gap:5px}#step{display:none}
+#change{font-size:15px}.small{font-size:11px}
+}
+@media(max-width:355px){.toolbar{flex-wrap:wrap}header .small{font-size:9px}select{font-size:14px}}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 36 32" width="34" height="30" aria-hidden="true"><path fill="#ec6136" d="M0 4h28v19H0z"/><path d="M1 6l13 10L27 6" stroke="#fff4cf" fill="none" stroke-width="2.5"/><circle cx="8" cy="26" r="4"/><circle cx="22" cy="26" r="4"/></svg> Second Save</div>
+<div class="small">OFFLINE LAB <span> / </span> 01</div></header>
+<div class="heading"><div><h1>Midnight Mail</h1><p>Can both trains still deliver after a reload?</p></div>
+<label for="build">Game version<select id="build"></select></label></div>
+<section class="panel" aria-label="Save and reload comparison">
+<div class="bars"><div id="verdict"></div><p id="summary"></p><div id="count"></div></div>
+<div class="journey" id="tracks"></div>
+<div class="timeline">
+<div id="tape" aria-label="Select an input to inspect"></div>
+<div class="toolbar">
+<button id="play">Replay</button><button id="back" aria-label="Previous input">←</button><button id="next" aria-label="Next input">→</button>
+<output id="step"></output>
+<button id="repair">Try repair ↗</button>
+</div>
+</div></section>
+<p id="change" role="status"></p>
+<div class="lower">
+<article>
+<div class="small">FIELD NOTE <span>/</span> <span id="tag"></span></div>
+<h2 id="title"></h2>
+<p id="diagnosis"></p><p id="advice"></p>
+</article>
+<aside>
+<div class="small">KNOLO <span>/</span> RECORDED QUERY</div>
+<h3 id="topic"></h3>
+<p>Each receipt covers a lookup. The local checker computes the verdict.</p>
+<details><summary>Inspect receipt and test</summary>
+<pre id="receipt"></pre>
+</details>
+</aside></div>
+<footer>Apache-2.0 · Runs on this device <span>Second Save / 1.0</span></footer>
+</main>
+<script>'use strict'
+const evidence = {"delayed":{"note":"# Identical checkpoint, different future\n\nLookup terms include delayed outcome divergence.\n\nBoth observations agree at the fork. After at least one shared input the visible result or an enabled input changes. Keep the final equal observation and the first unequal observation together. An identical screenshot at the checkpoint cannot establish recovery.\n\nReplay the suffix in lockstep. Stop at the first unequal pair. Inspect the write and read of values used by that last transition, including condition flags hidden by both screens. In Midnight Mail the order travels in a closed bag until Summit.\n\n{\"rule\":\"delayed\",\"probe\":\"before-last\"}\n","verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_1a4cdd1a601a4912a640dba0","byteSha256":"283667e62a4d5b997247bba636a5cbd5c8b04658878d4657d050ab2e5ca0c996","stateRoot":"sha256-b3514af41aed1a928514228193d42f42940a2a6ec999a99cf77c4f8db3fc521b","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-45e4dafa970c3b8bebe04ccb35ac53386fbe8841246b607742dfc9550ecd8f19","pack":{"byteSha256":"283667e62a4d5b997247bba636a5cbd5c8b04658878d4657d050ab2e5ca0c996","stateRoot":"sha256-b3514af41aed1a928514228193d42f42940a2a6ec999a99cf77c4f8db3fc521b"}},"query":"delayed outcome divergence"},"screen":{"note":"# Wrong place on return\n\nLookup terms include immediate screen mismatch.\n\nThe saved copy displays a different observation immediately on return. This includes the selected item, score and room when the model makes them visible. A different internal ID alone is insufficient.\n\nCompare the two views before moving. Check which ticks the snapshot and the restored view represent. A continue action that intentionally moves ahead needs a separate contract. In Midnight Mail a Pine checkpoint opens on Lake.\n\n{\"rule\":\"screen\",\"probe\":\"same-tick\"}\n","verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_c9bb1888386f4f819134b1b2","byteSha256":"283667e62a4d5b997247bba636a5cbd5c8b04658878d4657d050ab2e5ca0c996","stateRoot":"sha256-b3514af41aed1a928514228193d42f42940a2a6ec999a99cf77c4f8db3fc521b","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-83d3720563322d848d4cf9bde1145bfdb7fa60a4688efc677ec13c17dfc01616","pack":{"byteSha256":"283667e62a4d5b997247bba636a5cbd5c8b04658878d4657d050ab2e5ca0c996","stateRoot":"sha256-b3514af41aed1a928514228193d42f42940a2a6ec999a99cf77c4f8db3fc521b"}},"query":"immediate screen mismatch"},"controls":{"note":"# The drawing agrees, the choices disagree\n\nLookup terms include missing enabled controls.\n\nImmediately after the fork the two copies show the same label. One has a legal input or a save action the other lacks. For controls modelled as visible, this already distinguishes the copies.\n\nList the symmetric difference of the enabled sets. Include the save affordance. Inspect the UI enablement predicate or the paused flag before blaming graphics. Do not drive both copies through an unavailable input. At Pine a stuck throttle removes Ride.\n\n{\"rule\":\"controls\",\"probe\":\"input-delta\"}\n","verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_a5a7aec15e5449b1966fb1ec","byteSha256":"283667e62a4d5b997247bba636a5cbd5c8b04658878d4657d050ab2e5ca0c996","stateRoot":"sha256-b3514af41aed1a928514228193d42f42940a2a6ec999a99cf77c4f8db3fc521b","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-793e350097845c06e2eefc4a1d920ff2e4509bb2a51a10bb65157e74acc62823","pack":{"byteSha256":"283667e62a4d5b997247bba636a5cbd5c8b04658878d4657d050ab2e5ca0c996","stateRoot":"sha256-b3514af41aed1a928514228193d42f42940a2a6ec999a99cf77c4f8db3fc521b"}},"query":"missing enabled controls"},"repeat":{"note":"# A second trip through storage\n\nLookup terms include repeated reload regression.\n\nThe failing tape includes at least one successful write and read before the experimental save. Treat every earlier round trip as preparation on both copies. Compare this with a run that permits just a single fork.\n\nRepeat the test with earlier reloads disabled. A passing single fork narrows the search to states that ordinary play misses. A failing single fork is evidence of another path. In Midnight Mail a serializer for restored games omits the order.\n\n{\"rule\":\"repeat\",\"probe\":\"single-control\"}\n","verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_07378d6bf28a44a8a9451b7b","byteSha256":"283667e62a4d5b997247bba636a5cbd5c8b04658878d4657d050ab2e5ca0c996","stateRoot":"sha256-b3514af41aed1a928514228193d42f42940a2a6ec999a99cf77c4f8db3fc521b","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-5dd44bbfcbaae269e425d766291a0afa8d49440d2141b4256e63a7ac86b3c2a5","pack":{"byteSha256":"283667e62a4d5b997247bba636a5cbd5c8b04658878d4657d050ab2e5ca0c996","stateRoot":"sha256-b3514af41aed1a928514228193d42f42940a2a6ec999a99cf77c4f8db3fc521b"}},"query":"repeated reload regression"},"equivalent":{"note":"# Different data, same play\n\nLookup terms include equivalent observable behavior.\n\nAt least one booth can be used. For each reachable checkpoint all explored common input sequences keep the view and choices equal and the search closes without truncation. A loaded flag may legitimately differ. Use the declared observation function when naming the result.\n\nReport the number of checkpoint states and the search scope. Review which details the view excludes. External services, timers, random seeds and side effects need explicit representation before this result applies to them. Try making the hidden dispatch order matter.\n\n{\"rule\":\"equivalent\",\"probe\":\"scope\"}\n","verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_bb56411ab21f44c0b584d35f","byteSha256":"283667e62a4d5b997247bba636a5cbd5c8b04658878d4657d050ab2e5ca0c996","stateRoot":"sha256-b3514af41aed1a928514228193d42f42940a2a6ec999a99cf77c4f8db3fc521b","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-4d3fa3401f937024e06619c5b9b78fdef34c4d473d8dc91dcb512fa41ccfbe79","pack":{"byteSha256":"283667e62a4d5b997247bba636a5cbd5c8b04658878d4657d050ab2e5ca0c996","stateRoot":"sha256-b3514af41aed1a928514228193d42f42940a2a6ec999a99cf77c4f8db3fc521b"}},"query":"equivalent observable behavior"},"absent":{"note":"# No checkpoint was exercised\n\nLookup terms include unreachable checkpoint coverage.\n\nReachability closed without finding a state that can save. A booth defined in a disconnected part of the model supplies no coverage. This result says nothing about whether a load would preserve play.\n\nTrace the entry point and progression gates without editing the table. Record the number of eligible reachable states. If it is zero, leave the verdict open until a real player can reach a booth. Midnight Mail can finish even when the booth is closed.\n\n{\"rule\":\"absent\",\"probe\":\"coverage\"}\n","verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_f14cc114b7bb42d6b449835c","byteSha256":"283667e62a4d5b997247bba636a5cbd5c8b04658878d4657d050ab2e5ca0c996","stateRoot":"sha256-b3514af41aed1a928514228193d42f42940a2a6ec999a99cf77c4f8db3fc521b","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-254f4fc29d3cbcecb78e6c29fb9c6a180c3de2db0e984d13636d9a2dc396d3a5","pack":{"byteSha256":"283667e62a4d5b997247bba636a5cbd5c8b04658878d4657d050ab2e5ca0c996","stateRoot":"sha256-b3514af41aed1a928514228193d42f42940a2a6ec999a99cf77c4f8db3fc521b"}},"query":"unreachable checkpoint coverage"},"budget":{"note":"# A partial search cannot certify recovery\n\nLookup terms include truncated search budget.\n\nThe queue refused a previously unseen configuration and no failure was observed. The unexplored part could hold the only distinguishing input sequence. Mark this run inconclusive.\n\nRepeat once with a larger explicit cap and keep the two results separate. If still clipped, shrink the finite abstraction or leave the verdict open. A replayable mismatch found under a cap is still a failure, though minimality can remain unknown.\n\n{\"rule\":\"budget\",\"probe\":\"raise-cap\"}\n","verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_a41f83691e1944198c20039f","byteSha256":"283667e62a4d5b997247bba636a5cbd5c8b04658878d4657d050ab2e5ca0c996","stateRoot":"sha256-b3514af41aed1a928514228193d42f42940a2a6ec999a99cf77c4f8db3fc521b","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-ca14b81764ea43852d0bc2daf350fd9a067a56568deb336f02b6585ec4e236da","pack":{"byteSha256":"283667e62a4d5b997247bba636a5cbd5c8b04658878d4657d050ab2e5ca0c996","stateRoot":"sha256-b3514af41aed1a928514228193d42f42940a2a6ec999a99cf77c4f8db3fc521b"}},"query":"truncated search budget"}}
+// Total deterministic transitions over enabled actions. null means unavailable.
+// The literal @load marks a complete write, teardown and cold read of one slot.
+const LOAD = '@load'
+const idPattern = /^[a-zA-Z0-9_.-]{1,64}$/
+function expect(ok, message) {
+  if (!ok) throw new TypeError(message)
+}
+function record(x) {
+  return x !== null && typeof x === 'object' && !Array.isArray(x)
+}
+function validate(model) {
+  expect(record(model) && record(model.states), 'Expected a finite states object')
+  const { states, start, actions } = model
+  const names = Object.keys(states)
+  expect(names.length > 0 && names.length <= 4096, 'Expected 1..4096 states')
+  expect(Array.isArray(actions) && actions.length <= 32 &&
+    actions.length === new Set(actions).size, 'Expected 0..32 distinct input names')
+  for (const a of actions) expect(typeof a === 'string' && idPattern.test(a), 'Invalid input name')
+  const target = x => typeof x === 'string' && Object.hasOwn(states, x)
+  expect(target(start), 'Unknown start')
+  for (const name of names) {
+    const s = states[name]
+    expect(idPattern.test(name) && record(s), 'Invalid state')
+    expect(typeof s.view === 'string' && s.view.length <= 4096, 'Expected short view label at ' + name)
+    expect(Array.isArray(s.next) && s.next.length === actions.length, 'Wrong action width at ' + name)
+    for (const next of s.next) expect(next === null || target(next), 'Unknown transition at ' + name)
+    expect(s.restore === null || target(s.restore), 'Unknown restore target at ' + name)
+  }
+  return model
+}
+
+function observe({ states, actions }, id) {
+  const s = states[id]
+  return { id, view: s.view, inputs: actions.filter((_, i) => s.next[i] !== null), saves: s.restore !== null }
+}
+function difference(l, r) {
+  if (l.view !== r.view) return 'screen'
+  if (l.saves !== r.saves || l.inputs.join('/') !== r.inputs.join('/')) return 'controls'
+  return null
+}
+function replay(model, tape) {
+  validate(model)
+  let left = model.start, right = left
+  const pivot = tape.lastIndexOf(LOAD)
+  const rows = []
+  const add = input => {
+    const before = observe(model, left), after = observe(model, right)
+    rows.push({ input, before, after, difference: difference(before, after) })
+  }
+  add('start')
+  for (const [i, input] of tape.entries()) {
+    const s = model.states[left], t = model.states[right]
+    if (input === LOAD) {
+      // The last @load is the experiment. Earlier loads prepare both copies.
+      if (i !== pivot) left = s.restore
+      right = t.restore
+    } else {
+      const index = model.actions.indexOf(input)
+      expect(index >= 0, 'Unknown input')
+      left = s.next[index]
+      right = t.next[index]
+    }
+    expect(left !== null && right !== null, 'Unavailable input')
+    add(input)
+  }
+  return rows
+}
+
+function unwind(node) {
+  const tape = []
+  for (; node.parent; node = node.parent) tape.push(node.via)
+  return tape.reverse()
+}
+
+// One unweighted graph, two phases. Reach a checkpoint, then search
+// ordered pairs for a distinguishing input suffix. The first failure
+// minimizes total inputs including earlier reloads and the final fork.
+function audit(model, { mode = 'repeated', budget = 50000 } = {}) {
+  validate(model)
+  expect(['single', 'repeated'].includes(mode), 'Invalid mode')
+  expect(Number.isInteger(budget) && budget >= 1 && budget <= 100000, 'Invalid node budget')
+  const { start, actions, states } = model
+  const queue = [], seen = new Set()
+  let checkpoints = 0, checked = 0, clipped = false
+  function push(l, r, parent, via) {
+    const key = r === null ? l : l + '/' + r
+    if (seen.has(key)) return
+    if (seen.size >= budget) { clipped = true; return }
+    seen.add(key)
+    queue.push({ l, r, parent, via })
+  }
+  function result(verdict, code, fields = {}) {
+    return { verdict, code, mode, budget, explored: checked, checkpoints, ...fields }
+  }
+  push(start, null, null, null)
+  for (const node of queue) {
+    checked++
+    const { l, r } = node, s = states[l]
+    if (r === null) {
+      if (s.restore !== null) {
+        checkpoints++
+        push(l, s.restore, node, LOAD)
+        if (mode === 'repeated') push(s.restore, null, node, LOAD)
+      }
+      s.next.forEach((next, i) => {
+        if (next !== null) push(next, null, node, actions[i])
+      })
+      continue
+    }
+    if (l === r) continue // Same deterministic state implies identical continuations.
+    const what = difference(observe(model, l), observe(model, r))
+    if (what) {
+      const tape = unwind(node), cut = tape.lastIndexOf(LOAD)
+      const code = cut !== tape.indexOf(LOAD) ? 'repeat'
+        : cut < tape.length - 1 ? 'delayed' : what
+      return result('FAIL', code, { tape, cut, difference: what, shortest: !clipped,
+        states: [l, r] })
+    }
+    s.next.forEach((next, i) => {
+      if (next !== null) push(next, states[r].next[i], node, actions[i])
+    })
+  }
+  if (clipped) return result('UNKNOWN', 'budget')
+  if (checkpoints === 0) return result('UNKNOWN', 'absent')
+  return result('PASS', 'equivalent')
+}
+
+// Small complete game. Every checkpoint is a real JSON round trip.
+// A paper dispatch order is shown at Mill, stowed in transit and
+// inspected at the final station. Only Pine has a save booth.
+const scenarios = [
+  { key: 'lost', label: 'Lost order', code: 'delayed' },
+  { key: 'fixed', label: 'Repair', code: 'equivalent' },
+  { key: 'again', label: 'Second load', code: 'repeat' },
+  { key: 'place', label: 'Wrong stop', code: 'screen' },
+  { key: 'button', label: 'No throttle', code: 'controls' },
+  { key: 'closed', label: 'Booth shut', code: 'absent' },
+  { key: 'shallow', label: 'Small budget', code: 'budget', budget: 5 }
+]
+const stations = ['Mill', 'Pine', 'Lake', 'Summit', 'Delivered', 'Refused']
+const controls = ['stamp', 'ride', 'deliver']
+const initial = { at: 0, order: false, loaded: false, jam: false }
+const id = s => 'm' + s.at + Number(s.order) + Number(s.loaded) + Number(s.jam)
+const screen = s => stations[s.at] + (s.at === 0 && s.order ? ' stamped' : '')
+function step(s, input) {
+  if (s.at === 0 && !s.order && input === 'stamp') return { ...s, order: true }
+  if (s.at < 3 && (s.at > 0 || s.order) && !s.jam && input === 'ride') {
+    return { ...s, at: s.at + 1 }
+  }
+  if (s.at === 3 && input === 'deliver') return { ...s, at: s.order ? 4 : 5 }
+  return null
+}
+function write(s, variant) {
+  if (s.at !== 1 || variant === 'closed') return null
+  const data = { at: s.at }
+  if (variant !== 'lost' && !(variant === 'again' && s.loaded)) data.order = s.order
+  return JSON.stringify(data)
+}
+function read(bytes, variant) {
+  const data = JSON.parse(bytes)
+  return { at: variant === 'place' ? 2 : data.at, order: data.order ?? false,
+    loaded: true, jam: variant === 'button' }
+}
+
+function mail(key) {
+  if (!scenarios.some(v => v.key === key)) throw new RangeError('Unknown mail build')
+  const states = {}, queue = [initial]
+  function enqueue(s) {
+    if (s === null) return null
+    if (!Object.hasOwn(states, id(s))) queue.push(s)
+    return id(s)
+  }
+  for (const s of queue) {
+    if (Object.hasOwn(states, id(s))) continue
+    const bytes = write(s, key)
+    states[id(s)] = { view: screen(s), next: controls.map(a => enqueue(step(s, a))),
+      restore: bytes === null ? null : enqueue(read(bytes, key)) }
+  }
+  return { start: id(initial), actions: controls, states }
+}
+
+
+
+// Only this fixed vocabulary is supported. The retrieved note is data.
+function choices(o) { return o.saves ? [...o.inputs, LOAD] : o.inputs }
+function follow(model, report, note) {
+  const literal = note.trim().split('\n').at(-1)
+  const { rule, probe } = JSON.parse(literal)
+  if (rule !== report.code) throw Error('Wrong rule for this report')
+  const rows = report.tape ? replay(model, report.tape) : []
+  const last = rows.at(-1)
+  switch (probe) {
+    case 'before-last':
+      if (!last?.difference || rows.at(-2)?.difference || report.cut >= report.tape.length - 1) break
+      return { probe, equalUntil: rows.at(-2).before.view, firstSplit: last }
+    case 'input-delta': {
+      if (last?.difference !== 'controls') break
+      const a = choices(last.before), b = choices(last.after)
+      return { probe, lost: a.filter(x => !b.includes(x)), gained: b.filter(x => !a.includes(x)) }
+    }
+    case 'same-tick':
+      if (last?.difference !== 'screen' || last.input !== LOAD) break
+      return { probe, expected: last.before.view, actual: last.after.view }
+    case 'single-control': {
+      if (report.cut === report.tape.indexOf(LOAD)) break
+      const control = audit(model, { mode: 'single', budget: report.budget })
+      return { probe, control }
+    }
+    case 'coverage':
+      if (report.verdict !== 'UNKNOWN' || report.checkpoints) break
+      return { probe, declared: Object.values(model.states).filter(s => s.restore !== null).length,
+        reached: report.checkpoints }
+    case 'scope':
+      if (report.verdict !== 'PASS' || !report.checkpoints) break
+      return { probe, checkpoints: report.checkpoints, mode: report.mode,
+        observed: ['view', 'enabled inputs', 'save availability'] }
+    case 'raise-cap': {
+      if (report.verdict !== 'UNKNOWN' || report.explored < report.budget) break
+      const budget = Math.min(report.budget * 10, 100000)
+      return { probe, retry: budget > report.budget ? audit(model, { mode: report.mode, budget }) : null }
+    }
+  }
+  throw Error('Unknown or inapplicable probe')
+}
+
+// Train, mail car and route map. All geometry lives here.
+function panorama(location) {
+  const index = Math.min(3, stations.indexOf(location.split(' ')[0]))
+  const x = [71, 247, 431, 620][index]
+  const repeat = (n, make) => Array.from({ length: n }, (_, i) => make(i)).join('')
+  const tree = (x,y,k,color) => '<g transform="translate('+x+' '+y+') scale('+k+')" fill="'+color+'"><path d="M-2 0v-5h-9l6-10h-4l6-10h-3l6-13 6 13H3l6 10H5l6 10H2v5z"/></g>'
+  const stars = repeat(42, i => '<circle cx="'+(i*89%727)+'" cy="'+(7+i*37%48)+'" r="'+(i%6?0.68:1.18)+'" fill="#e6f0c8"/>')
+  const pines = repeat(35,i=>tree(i*21+3,92,(i%5*0.11+0.32).toFixed(2),'#16585f'))
+  const sleepers = repeat(55,i=>'<path d="M'+(i*14)+' 106l-3 6" stroke="#719899" stroke-width="5"/>')
+  const labels = repeat(4,i=>{
+    const left = [71,247,431,620][i]
+    return '<circle cx="'+left+'" cy="119" r="'+(i===index?5:2.5)+'" fill="'+(i===index?'#ffac5f':'#fdf3cb')+'"/><text x="'+left+'" y="138" fill="'+(i===index?'#ffb777':'#f7ecd0')+'" font-size="14" font-family="monospace" font-weight="bold" text-anchor="middle">'+stations[i].toUpperCase()+'</text>'
+  })
+  return `<svg viewBox="0 0 720 148" aria-hidden="true">
+  <rect width="720" height="148" fill="#1d414f"/>
+  <path d="M0 42Q289 17 720 41V94H0Z" fill="#295567"/>
+  ${stars}<circle cx="538" cy="31" r="20" fill="#ffe0a1"/>
+  <path d="M0 63L64 32 95 48 167 12 238 48 266 39 323 65 384 43 424 10 483 50 515 39 563 57 650 12 720 57V98H0Z" fill="#3d7680"/>
+  <path d="M128 32L167 12 205 31 173 24 162 30 164 21 144 32 149 25Z M395 34L424 10 460 34 431 22 435 29 417 22Z M598 39L650 12 691 38 667 31 647 22 649 27 623 31Z" fill="#b4d3c4"/>
+  <path d="M0 49L64 69 163 59 218 71 340 39 438 70 515 50 592 67 720 37V100H0Z" fill="#255e69"/>
+  ${pines}
+  <path d="M0 84L125 74 242 81 338 78 525 77 627 60 720 80V106H0Z" fill="#113c46"/>
+  <path d="M343 79H530L479 84 504 89 359 98 407 88Z" fill="#589499"/>
+  <path d="M388 82h74m-22 4h32m-68 4h27m24-9h43" stroke="#b1d4c7" stroke-width="1.6"/>
+  <g transform="translate(29 45)">
+    <path d="M0 45V7l24-9 24 9v38" fill="#db7650"/>
+    <path d="M-4 8L24-4 52 8" fill="none" stroke="#102e39" stroke-width="5"/>
+    <path d="M8 13h7v10H8zm14 0h7v10h-7zm14 0h7v10h-7z" fill="#ffe196"/>
+    <path d="M17 45V29H31V45M2 1v-13h10V-4" fill="#642f33"/>
+    <path d="M6-17q-4-11 10-11t15-6" fill="none" stroke="#91b8b4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  ${tree(98,88,.91,'#092b35')}${tree(123,90,1.44,'#092b35')}${tree(144,91,.84,'#092b35')}
+  ${tree(210,95,1.38,'#0d2c35')}${tree(231,91,1.92,'#0d2c35')}${tree(253,91,1.17,'#0d2c35')}
+  <path d="M264 94V62h33v32" fill="#dba95f"/><path d="M259 62l21-13 22 13Z" fill="#e8623e"/>
+  <path d="M273 93V71h14v22" fill="#713c33"/><rect x="276" y="75" width="8" height="5" fill="#ffe6a7"/>
+  <g transform="translate(584 27)">
+    <path d="M0 66V29Q23-4 46 29V66" fill="#e2b470"/>
+    <path d="M-2 30Q4 11 23 10T48 30Z" fill="#b24534"/>
+    <path d="M23 13V-5l18 6-18 5" fill="#fb8552" stroke="#fb8552" stroke-width="2"/>
+    <path d="M9 38h6v8H9zm11 0h6v8h-6zm11 0h6v8h-6z" fill="#fff7c6"/>
+    <path d="M15 66V51h16v15" fill="#743f36"/>
+  </g>
+  ${tree(651,90,1.12,'#0d303a')}${tree(679,93,1.56,'#0d303a')}${tree(704,93,1.01,'#0d303a')}
+  <path d="M0 95Q190 87 346 96T720 91V149H0Z" fill="#0e2935"/>
+  ${sleepers}<path d="M0 105H720" stroke="#f7d998" stroke-width="3"/>
+  <path d="M0 119H720" stroke="#659498" stroke-width="1.5"/>${labels}
+  <g transform="translate(${x} 102)">
+   <path d="M50-20L103-38V-4L50-11Z" fill="#ffce69" opacity=".33"/>
+   <path fill="#ef7037" stroke="#0b2432" stroke-width="2" d="M-58-28h45v23h-45z"/>
+   <path d="M-61-29h51" stroke="#ffdb96" stroke-width="4"/>
+   <rect x="-46" y="-24" width="21" height="14" fill="#fff0bc"/>
+   <path d="M-46-24l10.5 8L-25-24" fill="none" stroke="#ab3923" stroke-width="2"/>
+   <path d="M-10-6V-39H17V-26H46Q54-25 54-16V-5Z" fill="#f4a436" stroke="#102631" stroke-width="2"/>
+   <path d="M-14-40H21M-11-9H55M32-25V-37M28-38h10" stroke="#dc4724" stroke-width="5"/>
+   <path d="M-4-34H10V-21H-4Z" fill="#15313e"/><path d="M-3-33h6v10H-3Z" fill="#ffe8a3"/>
+   <path d="M22-19H42M-61-4H58" stroke="#5b302a" stroke-width="4"/>
+   <circle cx="54" cy="-16" r="5" fill="#ffe68d"/>
+   ${[-50,-21,-3,16,37].map(n=>'<circle cx="'+n+'" cy="-4" r="7" fill="#0c2330" stroke="#da7446" stroke-width="1.5"/><circle cx="'+n+'" cy="-4" r="2.5" fill="#ffd688"/>').join('')}
+   <path d="M-3-4L17-8 37-4" stroke="#fecb78" stroke-width="2" fill="none"/>
+   <path d="M33-47C28-56 10-48 8-58S-15-60-17-65" fill="none" stroke="#faeecb" stroke-linecap="round" opacity=".72" stroke-width="6"/>
+  </g></svg>`
+}
+
+const by = id => document.getElementById(id)
+const say = (id, value) => { by(id).textContent = value }
+const names = { stamp: 'Stamp', ride: 'Ride', deliver: 'Deliver', [LOAD]: 'Reload', start: 'Start' }
+const summaries = {
+  delayed: 'The order disappears in transit.', repeat: 'Only the second reload breaks delivery.',
+  equivalent: 'All reachable saves preserve play.', controls: 'The throttle stops working.',
+  screen: 'The restored train arrives one stop ahead.', absent: 'There is no open save booth.',
+  budget: 'The search stops before a verdict.'
+}
+let active, rows, report, at, timer, pivot
+for (const s of scenarios) by('build').add(new Option(s.label, s.key))
+function select(key, keep = false) {
+  stop()
+  const old = at
+  by('build').value = key
+  active = scenarios.find(s => s.key === key)
+  const model = mail(key)
+  report = audit(model, active)
+  const proof = evidence[report.code]
+  const sample = ['stamp', 'ride', ...(key === 'closed' ? [] : [LOAD]), 'ride', 'ride', 'deliver']
+  // Never use an unexamined continuation to imply a successful search.
+  const tape = report.tape ?? (key === 'shallow' ? sample.slice(0, 3) : sample)
+  rows = replay(model, tape)
+  pivot = tape.lastIndexOf(LOAD) < 0 ? -1 : tape.lastIndexOf(LOAD) + 1
+  at = keep ? Math.min(old, rows.length - 1) : rows.length - 1
+  say('verdict', report.verdict)
+  by('verdict').className = report.verdict
+  say('summary', summaries[report.code])
+  say('count', report.explored + ' nodes')
+  say('tag', report.code)
+  const [heading, , diagnosis, advice] = proof.note.split('\n\n')
+  say('title', heading.slice(2))
+  say('diagnosis', diagnosis)
+  say('advice', advice)
+  say('topic', proof.query)
+  say('receipt', JSON.stringify({ recorded: proof.verify, citation: proof.cite,
+    localReport: report, localProbe: follow(model, report, proof.note) }, null, 2))
+  by('tape').replaceChildren(...rows.map((row,i) => {
+    const b = document.createElement('button')
+    b.textContent = i + ' ' + names[row.input]
+    b.className = i === pivot ? 'pivot' : ''
+    b.onclick = () => { stop(); at = i; draw() }
+    return b
+  }))
+  say('repair', key === 'fixed' ? 'Break save ↗' : 'Try repair ↗')
+  draw()
+}
+function stripe(state, label, subtitle) {
+  const moves = state.inputs.map(k => names[k]).concat(state.saves ? ['Save'] : [])
+  const view = state.view
+  return '<div class="ride"><div class="stamp"><small>' + subtitle + '</small><b>'+label+'</b></div>' +
+    panorama(view) + '<div class="stats" data-status="' + view.toLowerCase() + '"><b>' + view +
+    '</b><small>' + (moves.join(' / ') || 'No inputs') + '</small></div></div>'
+}
+function draw() {
+  const row = rows[at], split = pivot !== -1 && at >= pivot
+  by('tracks').innerHTML = stripe(row.before, 'Original', 'TRAIN 01') +
+    stripe(row.after, split ? 'Reloaded' : 'Copy', 'TRAIN 02')
+  say('step', at + ' / ' + (rows.length - 1))
+  by('back').disabled = at === 0
+  by('next').disabled = at === rows.length - 1
+  Array.from(by('tape').children).forEach((b,i) => b.setAttribute('aria-pressed', String(at === i)))
+  let info = 'Both trains show ' + row.before.view + ' and offer the same controls.'
+  if (row.difference === 'screen') info = 'The first train shows ' + row.before.view + '. The second shows ' + row.after.view + '.'
+  if (row.difference === 'controls') info = 'Both show Pine. Only the first train can ride.'
+  if (row.input === LOAD && !row.difference) info = split
+    ? 'Only the lower train reloads. The screen and controls still match.'
+    : 'Both trains reload once before the test. They still match.'
+  if (report.code === 'budget') info += ' The search cap leaves later moves unchecked.'
+  if (report.code === 'absent') info += ' Neither train can save anywhere.'
+  say('change', 'Step ' + at + ' · ' + names[row.input] + '. ' + info)
+}
+function stop() { clearInterval(timer); timer = undefined; say('play', 'Replay') }
+by('build').onchange = e => select(e.target.value)
+by('back').onclick = () => { stop(); if (at > 0) { at--; draw() } }
+by('next').onclick = () => { stop(); if (at < rows.length - 1) { at++; draw() } }
+by('repair').onclick = () => select(active.key === 'fixed' ? 'lost' : 'fixed', at === rows.length - 1 && rows.length === 7)
+by('play').onclick = () => {
+  if (timer) { stop(); say('play', 'Continue'); return }
+  if (at === rows.length - 1) at = 0
+  draw()
+  say('play', 'Pause')
+  timer = setInterval(() => {
+    at++
+    draw()
+    if (at === rows.length - 1) stop()
+  }, 1100)
+}
+select('lost')
+</script>
+</html>

@@ -1,0 +1,32 @@
+{
+  "sample": "button",
+  "query": "missing enabled controls",
+  "objectId": "sha256-e4321376cbaa083eb1b12e3518859198144d1a960a8b1031ba7d6afff2b20082",
+  "report": {
+    "verdict": "FAIL",
+    "code": "controls",
+    "mode": "repeated",
+    "budget": 50000,
+    "explored": 4,
+    "checkpoints": 1,
+    "tape": [
+      "stamp",
+      "ride",
+      "@load"
+    ],
+    "cut": 2,
+    "difference": "controls",
+    "shortest": true,
+    "states": [
+      "m1100",
+      "m1111"
+    ]
+  },
+  "probe": {
+    "probe": "input-delta",
+    "lost": [
+      "ride"
+    ],
+    "gained": []
+  }
+}

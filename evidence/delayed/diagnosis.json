@@ -1,0 +1,48 @@
+{
+  "sample": "lost",
+  "query": "delayed outcome divergence",
+  "objectId": "sha256-0530c855f8adaeae56464cc8303166d0419acc57a759d25b5a0e42cafcf7f856",
+  "report": {
+    "verdict": "FAIL",
+    "code": "delayed",
+    "mode": "repeated",
+    "budget": 50000,
+    "explored": 14,
+    "checkpoints": 2,
+    "tape": [
+      "stamp",
+      "ride",
+      "@load",
+      "ride",
+      "ride",
+      "deliver"
+    ],
+    "cut": 2,
+    "difference": "screen",
+    "shortest": true,
+    "states": [
+      "m4100",
+      "m5010"
+    ]
+  },
+  "probe": {
+    "probe": "before-last",
+    "equalUntil": "Summit",
+    "firstSplit": {
+      "input": "deliver",
+      "before": {
+        "id": "m4100",
+        "view": "Delivered",
+        "inputs": [],
+        "saves": false
+      },
+      "after": {
+        "id": "m5010",
+        "view": "Refused",
+        "inputs": [],
+        "saves": false
+      },
+      "difference": "screen"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "sample": "again",
+  "query": "repeated reload regression",
+  "objectId": "sha256-1bb682e923f5f01ed34e1e349556319fdee79617f43a74785df248944853f3a8",
+  "report": {
+    "verdict": "FAIL",
+    "code": "repeat",
+    "mode": "repeated",
+    "budget": 50000,
+    "explored": 22,
+    "checkpoints": 3,
+    "tape": [
+      "stamp",
+      "ride",
+      "@load",
+      "@load",
+      "ride",
+      "ride",
+      "deliver"
+    ],
+    "cut": 3,
+    "difference": "screen",
+    "shortest": true,
+    "states": [
+      "m4110",
+      "m5010"
+    ]
+  },
+  "probe": {
+    "probe": "single-control",
+    "control": {
+      "verdict": "PASS",
+      "code": "equivalent",
+      "mode": "single",
+      "budget": 50000,
+      "explored": 10,
+      "checkpoints": 1
+    }
+  }
+}

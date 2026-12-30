@@ -1,0 +1,100 @@
+{
+  "start": "m0000",
+  "actions": [
+    "stamp",
+    "ride",
+    "deliver"
+  ],
+  "states": {
+    "m0000": {
+      "view": "Mill",
+      "next": [
+        "m0100",
+        null,
+        null
+      ],
+      "restore": null
+    },
+    "m0100": {
+      "view": "Mill stamped",
+      "next": [
+        null,
+        "m1100",
+        null
+      ],
+      "restore": null
+    },
+    "m1100": {
+      "view": "Pine",
+      "next": [
+        null,
+        "m2100",
+        null
+      ],
+      "restore": "m1110"
+    },
+    "m2100": {
+      "view": "Lake",
+      "next": [
+        null,
+        "m3100",
+        null
+      ],
+      "restore": null
+    },
+    "m1110": {
+      "view": "Pine",
+      "next": [
+        null,
+        "m2110",
+        null
+      ],
+      "restore": "m1110"
+    },
+    "m3100": {
+      "view": "Summit",
+      "next": [
+        null,
+        null,
+        "m4100"
+      ],
+      "restore": null
+    },
+    "m2110": {
+      "view": "Lake",
+      "next": [
+        null,
+        "m3110",
+        null
+      ],
+      "restore": null
+    },
+    "m4100": {
+      "view": "Delivered",
+      "next": [
+        null,
+        null,
+        null
+      ],
+      "restore": null
+    },
+    "m3110": {
+      "view": "Summit",
+      "next": [
+        null,
+        null,
+        "m4110"
+      ],
+      "restore": null
+    },
+    "m4110": {
+      "view": "Delivered",
+      "next": [
+        null,
+        null,
+        null
+      ],
+      "restore": null
+    }
+  }
+}

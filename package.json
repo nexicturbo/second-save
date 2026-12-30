@@ -1,0 +1,26 @@
+{
+  "name": "second-save",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Check whether saving a game changes what a player can do. Offline Knolo V5 pack and executable lab.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build": "node scripts/pack.mjs build",
+    "check": "node scripts/pack.mjs check",
+    "replay": "node scripts/pack.mjs replay",
+    "audit": "node scripts/audit.mjs",
+    "lab": "node scripts/lab.mjs"
+  },
+  "devDependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/core": "6.2.4",
+    "@knolo/mcp": "0.2.4",
+    "@knolo/tools": "0.2.2"
+  }
+}

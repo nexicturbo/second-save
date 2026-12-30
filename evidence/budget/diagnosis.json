@@ -1,0 +1,24 @@
+{
+  "sample": "shallow",
+  "query": "truncated search budget",
+  "objectId": "sha256-04925568a6810411b579491e2aa84511bbf6953c4145f4597c09a7f90a2a2fcb",
+  "report": {
+    "verdict": "UNKNOWN",
+    "code": "budget",
+    "mode": "repeated",
+    "budget": 5,
+    "explored": 5,
+    "checkpoints": 2
+  },
+  "probe": {
+    "probe": "raise-cap",
+    "retry": {
+      "verdict": "PASS",
+      "code": "equivalent",
+      "mode": "repeated",
+      "budget": 50,
+      "explored": 15,
+      "checkpoints": 2
+    }
+  }
+}

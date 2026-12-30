@@ -1,0 +1,30 @@
+{
+  "sample": "place",
+  "query": "immediate screen mismatch",
+  "objectId": "sha256-8db209380f1de171ac4e6e9fe514398943eaf2a561025e2b8bec73ab965f24f2",
+  "report": {
+    "verdict": "FAIL",
+    "code": "screen",
+    "mode": "repeated",
+    "budget": 50000,
+    "explored": 4,
+    "checkpoints": 1,
+    "tape": [
+      "stamp",
+      "ride",
+      "@load"
+    ],
+    "cut": 2,
+    "difference": "screen",
+    "shortest": true,
+    "states": [
+      "m1100",
+      "m2110"
+    ]
+  },
+  "probe": {
+    "probe": "same-tick",
+    "expected": "Pine",
+    "actual": "Lake"
+  }
+}
